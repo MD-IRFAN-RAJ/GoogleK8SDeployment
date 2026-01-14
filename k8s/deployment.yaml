@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-api-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-api
+  template:
+    metadata:
+      labels:
+        app: ai-api
+    spec:
+      containers:
+        - name: ai-api
+          image: ${REGISTRY_IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
